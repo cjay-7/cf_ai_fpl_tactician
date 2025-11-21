@@ -1,0 +1,32 @@
+name = "cf-ai-fpl-tactician"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Durable Objects binding
+[[durable_objects.bindings]]
+name = "CHAT_SESSION"
+class_name = "ChatSession"
+
+# Durable Objects migrations
+[[migrations]]
+tag = "v1"
+new_classes = ["ChatSession"]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "fpl-tactician-db"
+database_id = "100fa366-0b95-4ff2-b584-1690b73a5889"
+
+# AI binding for Workers AI (Llama 3.3)
+[ai]
+binding = "AI"
+
+# KV namespace for caching (optional but recommended)
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "your-kv-namespace-id"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
